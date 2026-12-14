@@ -1,0 +1,38 @@
+# Runs the hub behind Caddy, which gets and renews the HTTPS certificate.
+# Used by setup-vm.sh; settings come from deploy/.env on the server.
+services:
+  hub:
+    # Built on GitHub and downloaded by update.sh; the build section is the fallback.
+    image: ghcr.io/seanxwuu/ripple:${HUB_TAG:-latest}
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    env_file: .env
+    environment:
+      HUB_DATA_DIR: /data
+      # How much of the app's memory the JavaScript heap may take. Set by update.sh from the machine's size.
+      NODE_OPTIONS: --max-old-space-size=${HUB_NODE_HEAP:-480}
+    volumes:
+      - hub-data:/data
+    restart: unless-stopped
+    # Sized by update.sh from the machine's memory, leaving room for the system and Caddy.
+    # The default suits a 1 GB machine.
+    mem_limit: ${HUB_MEM_LIMIT:-700m}
+
+  caddy:
+    image: caddy:2
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on:
+      - hub
+    restart: unless-stopped
+
+volumes:
+  hub-data:
+  caddy-data:

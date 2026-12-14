@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ripple</title>
+<link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="top">
+    <span class="brand"><img src="icon48.png" alt="" width="20" height="20">Ripple</span>
+    <div class="seg" role="tablist" aria-label="What to show">
+      <button type="button" role="tab" data-view="posts" class="on">Posts</button>
+      <button type="button" role="tab" data-view="crest">Crest</button>
+    </div>
+    <span class="grow"></span>
+    <button type="button" class="icon" id="reload" aria-label="Refresh" title="Refresh: check Ripple for posts waiting and fetch the latest">↻</button>
+    <button type="button" class="icon" id="gear" aria-label="Connection and settings" title="Connection and settings">⚙</button>
+  </header>
+
+  <!-- Posts: what is waiting to go out through this browser, and what went out lately. -->
+  <main id="posts" class="view">
+    <div class="note" id="now" hidden></div>
+    <h2>Waiting for this browser</h2>
+    <div id="waiting"></div>
+    <button type="button" class="go" id="check">Check for posts now</button>
+    <h2>Lately</h2>
+    <div id="recent"></div>
+    <span class="grow"></span>
+    <a class="link" id="open" target="_blank" rel="noreferrer" hidden>Open Ripple →</a>
+  </main>
+
+  <!-- Crest: the same assistant as in Ripple, told which page is open. -->
+  <main id="crest" class="view" hidden>
+    <div class="rowline chat-top"><span></span><button type="button" class="btn small" id="fresh" hidden>New chat</button></div>
+    <div class="chat" id="chat"></div>
+    <div class="chips" id="chips"></div>
+    <form class="ask" id="ask">
+      <div class="note" id="ask-note" hidden></div>
+      <div class="chips" id="files"></div>
+      <input type="file" id="pick" multiple hidden accept="image/png,image/jpeg,image/gif,image/webp,.csv,.txt,.md,.json,.tsv,text/*">
+      <div class="ask-row">
+        <button type="button" class="plus" id="attach" aria-label="Attach files" title="Attach pictures or text files. You can also paste or drop them.">+</button>
+        <textarea id="question" rows="1" placeholder="Ask Crest…" aria-label="Ask Crest"></textarea>
+        <button type="submit" class="go small" id="send">Send</button>
+      </div>
+    </form>
+  </main>
+
+  <!-- Connection: pairing, status, look. -->
+  <main id="settings" class="view" hidden>
+    <h2>Connection <span class="muted" id="version"></span></h2>
+    <div id="pair">
+      <p>Paste the pairing code from Ripple (Connections → Post through my browser).</p>
+      <textarea id="code" rows="3" placeholder="Pairing code" aria-label="Pairing code"></textarea>
+      <div class="row"><button class="go small" id="connect" type="button">Connect</button><span id="pair-note" class="bad"></span></div>
+    </div>
+    <div id="paired" hidden>
+      <div id="lines"></div>
+      <div class="row"><button id="again" type="button" class="btn">Check in now</button><button id="unpair" type="button" class="btn">Disconnect</button></div>
+    </div>
+    <h2>Shortcut</h2>
+    <p class="muted" id="shortcut"></p>
+    <h2>Look</h2>
+    <div class="seg wide" role="group" aria-label="Light or dark" id="theme"><button type="button" data-theme="system">Follow device</button><button type="button" data-theme="light">Light</button><button type="button" data-theme="dark">Dark</button></div>
+    <p class="muted">Posts what your Ripple workspace queues for the platforms switched on under Connections, from this browser, signed in as you. Keep the browser open for posts to go out.</p>
+  </main>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
