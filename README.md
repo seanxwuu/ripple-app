@@ -1,6 +1,6 @@
 # Ripple
 
-> A public snapshot of Ripple for viewing. Development happens in a private repo, so this copy is updated by hand.
+> Public version.
 
 A hub for making short videos with the AI tools you already pay for and posting them to every platform at once.
 
